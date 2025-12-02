@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css">
+  <title>Book-a-Car — Admin Panel (HTML/CSS/JS)</title>
+ 
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">BC</div>
+        <div>
+          <h1>Book-a-Car Admin</h1>
+          <div class="muted" style="font-size:12px">Organization • Admin Panel</div>
+        </div>
+      </div>
+
+      <nav id="nav">
+        <div class="nav-item active" data-view="dashboard">🏠 Dashboard <span style="margin-left:auto" class="badge">Overview</span></div>
+        <div class="nav-item" data-view="vehicles">🚗 Vehicles <span style="margin-left:auto" class="badge" id="vehicles-count">0</span></div>
+        <div class="nav-item" data-view="drivers">🧑‍✈️ Drivers <span style="margin-left:auto" class="badge" id="drivers-count">0</span></div>
+        <div class="nav-item" data-view="schedules">📅 Schedules <span style="margin-left:auto" class="badge" id="schedules-count">0</span></div>
+        <div class="nav-item" data-view="bookings">🧾 Bookings <span style="margin-left:auto" class="badge" id="bookings-count">0</span></div>
+        <div class="nav-item" data-view="reviews">⭐ Reviews <span style="margin-left:auto" class="badge" id="reviews-count">0</span></div>
+        <div class="nav-item" data-view="pricing">💳 Pricing</div>
+        <div style="height:10px"></div>
+        <div class="nav-item" data-view="settings">⚙️ Settings</div>
+      </nav>
+
+      <div style="position:absolute;left:18px;bottom:18px;right:18px;display:flex;gap:8px;align-items:center">
+        <div class="pill">Admin</div>
+        <div style="flex:1"></div>
+        <div class="muted" style="font-size:12px"></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div class="search">
+          <input id="global-search" placeholder="Search vehicles, drivers, bookings..." />
+        </div>
+        <div class="actions">
+          <button class="action-btn" id="btn-add-vehicle">+ Add Vehicle</button>
+          <button class="action-btn" id="btn-add-driver">+ Add Driver</button>
+        </div>
+      </div>
+
+      <section id="view-area">
+        <!-- default dashboard view -->
+        <div id="dashboard" class="view">
+          <div class="grid-cards">
+            <div class="card floaty">
+              <div class="kpi" id="kpi-vehicles">0</div>
+              <div class="label">Total Vehicles</div>
+              <div class="spark"></div>
+            </div>
+            <div class="card floaty">
+              <div class="kpi" id="kpi-drivers">0</div>
+              <div class="label">Active Drivers</div>
+            </div>
+            <div class="card floaty">
+              <div class="kpi" id="kpi-bookings">0</div>
+              <div class="label">Bookings Today</div>
+            </div>
+            <div class="card floaty">
+              <div class="kpi" id="kpi-revenue">₹0</div>
+              <div class="label">Revenue (demo)</div>
+            </div>
+          </div>
+
+          <div style="height:14px"></div>
+
+          <div class="grid-cards">
+            <div class="panel">
+              <h3 style="margin:0 0 10px 0">Upcoming Schedules</h3>
+              <div class="table-wrap">
+                <table id="table-schedules">
+                  <thead><tr><th>Vehicle</th><th>Driver</th><th>From → To</th><th>Date/Time</th><th>Status</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h3 style="margin:0 0 10px 0">Latest Reviews</h3>
+              <div id="reviews-list" style="display:flex;flex-direction:column;gap:10px"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vehicles view -->
+        <div id="vehicles" class="view" style="display:none">
+          <div class="panel">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <h3 style="margin:0">Vehicles</h3>
+              <div class="muted">Manage fleet, rates & features</div>
+            </div>
+            <div style="height:12px"></div>
+            <div class="table-wrap">
+              <table id="table-vehicles">
+                <thead><tr><th>Vehicle</th><th>Category</th><th>Reg. No</th><th>Capacity</th><th>Rate/km</th><th>Assigned Driver</th><th></th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Drivers -->
+        <div id="drivers" class="view" style="display:none">
+          <div class="panel">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <h3 style="margin:0">Drivers</h3>
+              <div class="muted">Add and verify drivers</div>
+            </div>
+            <div style="height:12px"></div>
+            <div class="table-wrap">
+              <table id="table-drivers">
+                <thead><tr><th>Name</th><th>Phone</th><th>License</th><th>Assigned</th><th>Status</th><th></th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- schedules -->
+        <div id="schedules" class="view" style="display:none">
+          <div class="panel">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <h3 style="margin:0">Schedules</h3>
+              <div class="muted">Create and assign schedules</div>
+            </div>
+            <div style="height:12px"></div>
+            <button class="action-btn" id="btn-create-schedule">Create Schedule</button>
+            <div style="height:12px"></div>
+            <div class="table-wrap">
+              <table id="table-schedules-admin">
+                <thead><tr><th>Vehicle</th><th>Driver</th><th>From</th><th>To</th><th>Date</th><th>Type</th><th></th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- bookings (demo static) -->
+        <div id="bookings" class="view" style="display:none">
+          <div class="panel">
+            <h3 style="margin:0">Bookings</h3>
+            <div class="muted">View & manage bookings</div>
+            <div style="height:12px"></div>
+            <div class="table-wrap">
+              <table id="table-bookings">
+                <thead><tr><th>ID</th><th>Customer</th><th>Vehicle</th><th>Date</th><th>Payment</th><th>Status</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- reviews -->
+         
+        <div id="reviews" class="view" style="display:none">
+          <div class="panel">
+            <h3 style="margin:0">Reviews</h3>
+            <div style="height:12px"></div>
+            <div id="reviews-admin-list"></div>
+          </div>
+           <div id="reviews-list">
+  <div class="review-card">
+    <div class="review-header">
+      <span>Priya</span>
+      <span>⭐ 5</span>
+    </div>
+    <div class="review-text">
+      Smooth ride, polite driver.
+    </div>
+    <button class="btn-hide-review" onclick="hideReview(1)">Hide</button>
+  </div>
+</div>
+<div class="actions">
+  <!-- <button class="action-btn" id="btn-add-review">+ Add Review</button> -->
+</div>
+        </div>
+        <!-- Add Review Button -->
+
+
+<!-- Reviews List -->
+<div id="reviews-list"></div>
+
+<!-- Add Review Modal -->
+<div class="overlay" id="review-overlay">
+  <div class="modal">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <h2 id="review-modal-title">Add Review</h2>
+      <button id="review-modal-close" class="action-btn">Close</button>
+    </div>
+    <div style="height:12px"></div>
+    <div class="stack">
+      <label>Name</label>
+      <input id="review-name" type="text" placeholder="Your name" />
+      
+      <label>Comment</label>
+      <textarea id="review-text" placeholder="Write your review..." rows="4"></textarea>
+      
+      <label>Rating</label>
+      <div id="review-rating" class="star-rating">
+        <span data-value="1">☆</span>
+        <span data-value="2">☆</span>
+        <span data-value="3">☆</span>
+        <span data-value="4">☆</span>
+        <span data-value="5">☆</span>
+      </div>
+
+      <button class="action-btn" id="save-review">Submit Review</button>
+    </div>
+  </div>
+</div>
+        <!-- pricing -->
+        <div id="pricing" class="view" style="display:none">
+          <div class="panel">
+            <h3 style="margin:0">Pricing Rules</h3>
+            <div style="height:12px"></div>
+            <div class="stack">
+              <label>Base Fare (₹)</label>
+              <input id="pricing-base" type="number" placeholder="e.g. 200" />
+              <label>Per Km Rate (₹)</label>
+              <input id="pricing-perkm" type="number" placeholder="e.g. 10" />
+              <div style="height:12px;padding:15px;margin:10px" ></div>
+              <button class="action-btn" id="save-pricing">Save Pricing</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- settings -->
+        <div id="settings" class="view" style="display:none">
+          <div class="panel">
+            <h3 style="margin:0">Settings</h3>
+            <div style="height:12px"></div>
+            <div class="stack">
+              <label>Organization Name</label>
+              <input id="org-name" placeholder="Your company" />
+              <label>Timezone</label>
+              <select id="org-tz"><option>Andhra pradesh</option><option>Telangana</option></select>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL / FORMS -->
+  <div class="overlay" id="overlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <h2 id="modal-title">Modal</h2>
+        <button id="modal-close" class="action-btn">Close</button>
+      </div>
+      <div style="height:12px"></div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
